@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtBazaar - Buy Original Paintings & Drawings | Like Flipkart & Amazon</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #6B46C1;
+            --accent: #F59E0B;
+            --text: #1F2937;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        nav {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.8rem;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .main-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* HERO */
+        .hero {
+            background: linear-gradient(rgba(107,70,193,0.85), rgba(245,158,11,0.75)), url('https://picsum.photos/id/1015/1920/800') center/cover;
+            color: white;
+            text-align: center;
+            padding: 140px 20px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+        .hero h1 { font-size: 3.8rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 2rem; }
+        .btn {
+            background: white;
+            color: var(--primary);
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); }
+        
+        /* PRODUCT GRID */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: 0.4s;
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(107,70,193,0.15);
+        }
+        .product-img {
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+        }
+        .product-info {
+            padding: 18px;
+        }
+        .product-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+        }
+        .artist {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+        .add-cart {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* PAGE SECTIONS */
+        .page { display: none; }
+        .page.active { display: block; }
+        
+        /* MODALS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 420px;
+            width: 90%;
+        }
+        
+        /* DASHBOARD */
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background: #1F2937;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">ArtBazaar 🎨</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('help')">Help</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+            </ul>
+            <div style="display:flex; gap:1.5rem; align-items:center;">
+                <span class="cart-icon" onclick="showCart()">🛒 <span id="cart-count" class="cart-count">0</span></span>
+                <button onclick="showLoginModal()" style="background:var(--primary); color:white; border:none; padding:10px 24px; border-radius:50px; cursor:pointer;">Login / Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>Discover &amp; Buy Original Art</h1>
+                <p>Original paintings &amp; drawings from independent artists. Fast delivery • Secure payment • Like Flipkart &amp; Amazon</p>
+                <button class="btn" onclick="showPage('shop')">Shop Paintings Now</button>
+            </div>
+            
+            <h2 style="text-align:center; margin:40px 0 20px; font-size:2.2rem;">Featured Masterpieces</h2>
+            <div class="products-grid" id="featured-grid"></div>
+        </div>
+
+        <!-- SHOP PAGE -->
+        <div id="shop" class="page">
+            <h1 style="margin-bottom:30px;">All Artworks</h1>
+            
+            <div style="display:flex; gap:15px; margin-bottom:30px; flex-wrap:wrap;">
+                <input type="text" id="search" placeholder="Search paintings..." onkeyup="filterProducts()" style="flex:1; padding:14px; border-radius:12px; border:1px solid #ddd; min-width:250px;">
+                <select id="category-filter" onchange="filterProducts()" style="padding:14px; border-radius:12px; border:1px solid #ddd;">
+                    <option value="">All Categories</option>
+                    <option value="Abstract">Abstract</option>
+                    <option value="Landscape">Landscape</option>
+                    <option value="Portrait">Portrait</option>
+                    <option value="Wildlife">Wildlife</option>
+                    <option value="Nature">Nature</option>
+                </select>
+            </div>
+            
+            <div class="products-grid" id="shop-grid"></div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page">
+            <h1>About ArtBazaar</h1>
+            <p style="font-size:1.2rem; margin:30px 0;">ArtBazaar is India’s fastest growing online marketplace for original paintings and drawings — just like Flipkart &amp; Amazon but made for art lovers. We connect you directly with 500+ independent artists.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:30px;">
+                <div class="dashboard-card"><strong>1000+</strong> Original artworks</div>
+                <div class="dashboard-card"><strong>Free Shipping</strong> on orders above ₹5000</div>
+                <div class="dashboard-card"><strong>14-Day Return</strong> policy</div>
+            </div>
+        </div>
+
+        <!-- HELP PAGE -->
+        <div id="help" class="page">
+            <h1>Help Center</h1>
+            <div style="max-width:700px;">
+                <div onclick="this.querySelector('p').style.display = this.querySelector('p').style.display==='block'?'none':'block'" style="background:white; padding:18px; margin:15px 0; border-radius:12px; cursor:pointer;">
+                    <strong>How do I track my order?</strong>
+                    <p style="display:none; margin-top:10px;">Login to Dashboard → My Orders. Real-time tracking available.</p>
+                </div>
+                <div onclick="this.querySelector('p').style.display = this.querySelector('p').style.display==='block'?'none':'block'" style="background:white; padding:18px; margin:15px 0; border-radius:12px; cursor:pointer;">
+                    <strong>Can I return a painting?</strong>
+                    <p style="display:none; margin-top:10px;">Yes! 14-day money-back guarantee for all artworks.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact" class="page">
+            <h1>Contact Us</h1>
+            <form onsubmit="submitContact(event)" style="max-width:600px;">
+                <input type="text" id="contact-name" placeholder="Your Name" required style="width:100%; padding:14px; margin:10px 0; border-radius:12px; border:1px solid #ddd;">
+                <input type="email" id="contact-email" placeholder="Email" required style="width:100%; padding:14px; margin:10px 0; border-radius:12px; border:1px solid #ddd;">
+                <textarea id="contact-msg" placeholder="Your Message" required style="width:100%; padding:14px; margin:10px 0; border-radius:12px; border:1px solid #ddd; height:150px;"></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <div id="dashboard" class="page">
+            <h1>Welcome, <span id="dash-username">Guest</span> 👋</h1>
+            <div class="dashboard-card">
+                <h3>My Purchases</h3>
+                <div id="purchased-list" style="margin-top:15px;"></div>
+            </div>
+            <div class="dashboard-card">
+                <h3>Account Info (Simulated Oracle Database)</h3>
+                <p><strong>Total Spent:</strong> ₹<span id="total-spent">0</span></p>
+                <p><strong>Paintings Owned:</strong> <span id="paintings-owned">0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART MODAL -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <h3 style="margin:20px 0;">Total: ₹<span id="cart-total">0</span></h3>
+            <button onclick="checkout()" class="btn" style="width:100%; background:#10B981;">Proceed to Checkout</button>
+            <button onclick="closeModal('cart-modal')" style="margin-top:10px; background:none; border:none;">Close</button>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Login to ArtBazaar</h2>
+            
+            <div id="login-form">
+                <input type="text" id="login-username" placeholder="Username" required style="width:100%; padding:14px; margin:10px 0; border-radius:12px;">
+                <input type="password" id="login-password" placeholder="Password" required style="width:100%; padding:14px; margin:10px 0; border-radius:12px;">
+                <button onclick="loginUser()" class="btn" style="width:100%;">Login</button>
+                <p style="text-align:center; margin:15px 0;">Don't have an account? <span onclick="switchToSignup()" style="color:var(--primary); cursor:pointer;">Sign Up</span></p>
+            </div>
+            
+            <div id="signup-form" style="display:none;">
+                <input type="text" id="signup-username" placeholder="Choose Username" required style="width:100%; padding:14px; margin:10px 0; border-radius:12px;">
+                <input type="password" id="signup-password" placeholder="Password" required style="width:100%; padding:14px; margin:10px 0; border-radius:12px;">
+                <button onclick="signupUser()" class="btn" style="width:100%;">Create Account</button>
+                <p style="text-align:center; margin:15px 0;">Already have account? <span onclick="switchToLogin()" style="color:var(--primary); cursor:pointer;">Login</span></p>
+            </div>
+            
+            <button onclick="closeModal('login-modal')" style="margin-top:15px;">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ArtBazaar • Original Paintings Marketplace</p>
+        <p style="font-size:0.9rem; opacity:0.7;">Simulated Oracle Database using localStorage (real Oracle connection possible with PHP/Oracle APEX)</p>
+    </footer>
+
+    <script>
+        // ====================== PRODUCTS (12 Real Artworks) ======================
+        let products = [
+            {id:1, title:"Fox & Butterfly", artist:"A. Kim", price:4500, category:"Wildlife", img:"https://i.ebayimg.com/images/g/abc1234567890.jpg", desc:"Oil on canvas"},
+            {id:2, title:"Desert Mountains", artist:"P. Solorzano", price:6800, category:"Landscape", img:"https://picsum.photos/id/160/600/400", desc:"Oil painting"},
+            {id:3, title:"Maasai Women at Sunset", artist:"K. Harris", price:5200, category:"Portrait", img:"https://picsum.photos/id/201/600/400", desc:"Acrylic on canvas"},
+            {id:4, title:"Red Rock Canyon", artist:"R. Sorby", price:3900, category:"Landscape", img:"https://picsum.photos/id/29/600/400", desc:"Watercolor"},
+            {id:5, title:"Kashmir Dal Lake", artist:"C. Ghosh", price:7200, category:"Landscape", img:"https://picsum.photos/id/1015/600/400", desc:"Oil on canvas"},
+            {id:6, title:"Mint Cupcake", artist:"Modern Studio", price:1800, category:"Abstract", img:"https://picsum.photos/id/30/600/400", desc:"Oil painting"},
+            {id:7, title:"Panda in Bamboo", artist:"Wildlife Art", price:3100, category:"Wildlife", img:"https://picsum.photos/id/201/600/400", desc:"Oil on canvas"},
+            {id:8, title:"Golden Boat Ride", artist:"C. Ghosh", price:8500, category:"Nature", img:"https://picsum.photos/id/160/600/400", desc:"Realistic oil"},
+            {id:9, title:"Abstract Blue Dream", artist:"Studio X", price:2700, category:"Abstract", img:"https://picsum.photos/id/29/600/400", desc:"Modern acrylic"},
+            {id:10, title:"Himalayan Sunrise", artist:"P. Solorzano", price:5900, category:"Landscape", img:"https://picsum.photos/id/1015/600/400", desc:"Oil painting"},
+            {id:11, title:"African Sunset Women", artist:"K. Harris", price:4300, category:"Portrait", img:"https://picsum.photos/id/201/600/400", desc:"Vibrant oil"},
+            {id:12, title:"Panda Portrait", artist:"Wildlife Art", price:2900, category:"Wildlife", img:"https://picsum.photos/id/30/600/400", desc:"Oil canvas"}
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let currentUser = localStorage.getItem('currentUser') || null;
+
+        // Show specific page
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page).classList.add('active');
+            
+            if (page === 'shop') renderShop();
+            if (page === 'featured-grid') renderFeatured();
+            if (page === 'dashboard') renderDashboard();
+        }
+
+        // Render Featured on Home
+        function renderFeatured() {
+            const container = document.getElementById('featured-grid');
+            container.innerHTML = '';
+            products.slice(0, 6).forEach(item => {
+                const card = createProductCard(item);
+                container.appendChild(card);
+            });
+        }
+
+        // Render Full Shop
+        function renderShop(filtered = products) {
+            const container = document.getElementById('shop-grid');
+            container.innerHTML = '';
+            filtered.forEach(item => {
+                const card = createProductCard(item);
+                container.appendChild(card);
+            });
+        }
+
+        function createProductCard(item) {
+            const div = document.createElement('div');
+            div.className = 'product-card';
+            div.innerHTML = `
+                <div class="product-img" style="background-image:url('${item.img}')"></div>
+                <div class="product-info">
+                    <h3>${item.title}</h3>
+                    <p class="artist">by ${item.artist}</p>
+                    <p class="price">₹${item.price}</p>
+                    <button class="add-cart" onclick="addToCart(${item.id}); event.stopImmediatePropagation();">Add to Cart</button>
+                </div>
+            `;
+            return div;
+        }
+
+        function filterProducts() {
+            const term = document.getElementById('search').value.toLowerCase();
+            const cat = document.getElementById('category-filter').value;
+            
+            let filtered = products;
+            
+            if (term) filtered = filtered.filter(p => p.title.toLowerCase().includes(term));
+            if (cat) filtered = filtered.filter(p => p.category === cat);
+            
+            renderShop(filtered);
+        }
+
+        // Add to Cart
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty++; else cart.push({...item, qty: 1});
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed; bottom:30px; right:30px; background:#10B981; color:white; padding:15px 25px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.2);';
+            toast.textContent = `${item.title} added to cart!`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2200);
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((a, b) => a + b.qty, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // Cart Modal
+        function showCart() {
+            if (cart.length === 0) {
+                alert("Cart is empty!");
+                return;
+            }
+            const modal = document.getElementById('cart-modal');
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                container.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #eee;">
+                        <span>${item.title} × ${item.qty}</span>
+                        <span>₹${subtotal}</span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('cart-total').textContent = total;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function checkout() {
+            if (!currentUser) {
+                alert("Please login first!");
+                closeModal('cart-modal');
+                showLoginModal();
+                return;
+            }
+            
+            const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+            orders.push({
+                id: Date.now(),
+                user: currentUser,
+                items: [...cart],
+                total: total,
+                date: new Date().toLocaleDateString()
+            });
+            
+            localStorage.setItem('orders', JSON.stringify(orders));
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            closeModal('cart-modal');
+            alert("🎉 Order placed successfully! Check your Dashboard.");
+            showPage('dashboard');
+        }
+
+        // Login / Signup
+        function showLoginModal() {
+            document.getElementById('login-modal').style.display = 'flex';
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('signup-form').style.display = 'none';
+        }
+
+        function switchToSignup() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('signup-form').style.display = 'block';
+            document.getElementById('modal-title').textContent = 'Create New Account';
+        }
+
+        function switchToLogin() {
+            document.getElementById('signup-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('modal-title').textContent = 'Login to ArtBazaar';
+        }
+
+        function loginUser() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            
+            if (!username || !password) return alert("Enter username & password");
+            
+            // Simulated Oracle Database check
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const found = users.find(u => u.username === username && u.password === password);
+            
+            if (found || (username === "demo" && password === "1234")) {
+                currentUser = username || "demo";
+                localStorage.setItem('currentUser', currentUser);
+                closeModal('login-modal');
+                alert(`Welcome back, ${currentUser}!`);
+                showPage('dashboard');
+            } else {
+                alert("Invalid credentials. Try: demo / 1234");
+            }
+        }
+
+        function signupUser() {
+            const username = document.getElementById('signup-username').value.trim();
+            const password = document.getElementById('signup-password').value.trim();
+            
+            if (!username || !password) return alert("Fill all fields");
+            
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.find(u => u.username === username)) {
+                return alert("Username already exists!");
+            }
+            
+            users.push({username, password});
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            currentUser = username;
+            localStorage.setItem('currentUser', currentUser);
+            closeModal('login-modal');
+            alert(`Account created! Welcome ${username}`);
+            showPage('dashboard');
+        }
+
+        // Render Dashboard
+        function renderDashboard() {
+            if (!currentUser) {
+                document.getElementById('dash-username').textContent = "Guest";
+                document.getElementById('purchased-list').innerHTML = "<p style='color:#666'>Login to see your purchases</p>";
+                return;
+            }
+            
+            document.getElementById('dash-username').textContent = currentUser;
+            
+            const userOrders = orders.filter(o => o.user === currentUser);
+            let html = '';
+            let totalSpent = 0;
+            
+            userOrders.forEach(order => {
+                totalSpent += order.total;
+                html += `<div style="padding:12px; background:#f8f9fa; margin:10px 0; border-radius:10px;">
+                    <strong>${order.date}</strong> • ₹${order.total}
+                    <div style="font-size:0.9rem; color:#666;">${order.items.length} paintings</div>
+                </div>`;
+            });
+            
+            document.getElementById('purchased-list').innerHTML = html || "<p>No purchases yet. Start shopping!</p>";
+            document.getElementById('total-spent').textContent = totalSpent;
+            document.getElementById('paintings-owned').textContent = userOrders.reduce((a, o) => a + o.items.length, 0);
+        }
+
+        function submitContact(e) {
+            e.preventDefault();
+            alert("✅ Message sent to ArtBazaar team! (Simulated)");
+            e.target.reset();
+        }
+
+        // Initialize everything
+        function init() {
+            renderFeatured();
+            renderShop();
+            updateCartCount();
+            
+            // Demo user if none exists
+            if (!localStorage.getItem('users')) {
+                localStorage.setItem('users', JSON.stringify([{username:"demo", password:"1234"}]));
+            }
+            
+            // Show home by default
+            showPage('home');
+            
+            // Keyboard shortcut for cart
+            document.addEventListener('keydown', e => {
+                if (e.key === 'c' && e.ctrlKey) {
+                    e.preventDefault();
+                    showCart();
+                }
+            });
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
